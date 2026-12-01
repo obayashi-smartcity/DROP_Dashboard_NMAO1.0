@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>シミュレーション | 国立国際美術館スタンプラリー ダッシュボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="config.js" defer></script>
+  <script src="assets/api.js" defer></script>
+  <script src="assets/simulator.js" defer></script>
+</head>
+<body class="is-pending">
+  <div class="dashboard-layout">
+    <aside class="sidebar" aria-label="ダッシュボードメニュー">
+      <a class="brand" href="index.html" aria-label="DROP NMAO サマリー">
+        <span class="brand-name">DROP<span>.</span></span>
+        <span class="brand-subtitle">NMAO</span>
+      </a>
+      <nav class="nav-group" aria-label="Dashboards">
+        <p class="nav-caption">Dashboards</p>
+        <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Summary</a>
+        <a class="nav-link" href="monitor.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg>抽選モニター</a>
+        <a class="nav-link active" href="simulator.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>シミュレーション</a>
+        <a class="nav-link" href="survey.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v15h12V5h-2"/><rect x="8" y="3.5" width="8" height="3"/><path d="M9 11h6m-6 4h4"/></svg>アンケート</a>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="masthead">
+        <span class="page-context">SIMULATOR</span>
+        <div class="masthead-right">
+          <div class="data-status" id="data-status" role="status" aria-live="polite">
+            <span class="status-label"><span class="status-dot" aria-hidden="true"></span><span id="status-text">読み込み中…</span></span>
+            <span class="source-list" id="source-list"></span>
+          </div>
+          <!-- スマートフォン幅だけに出す更新時刻（タップで全ソースを開閉） -->
+          <details class="status-mobile" id="status-mobile">
+            <summary><span class="status-dot" aria-hidden="true"></span><span id="status-mobile-text">読み込み中…</span><span class="status-caret" aria-hidden="true">▾</span></summary>
+            <div class="status-mobile-list" id="source-list-mobile"></div>
+          </details>
+          <div class="masthead-actions">
+            <button type="button" class="btn btn-icon" id="btn-reload" aria-label="再読込" title="再読込"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg><span class="btn-text">再読込</span></button>
+            <button type="button" class="btn btn-icon" id="btn-logout" aria-label="ログアウト" title="ログアウト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="m14 8 4 4-4 4"/><path d="M18 12H9"/></svg><span class="btn-text">ログアウト</span></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">SIMULATION</p>
+            <h1 id="page-title">シミュレーション</h1>
+          </div>
+          <p class="period">月の当たり受け取り見込みの試算</p>
+        </section>
+
+        <p class="load-message is-loading" id="load-message">データを読み込んでいます…</p>
+
+
+        <section class="section" aria-labelledby="forecast-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">FORECAST</p><h2 id="forecast-title">想定シミュレーション</h2></div>
+            <span class="section-note">今の当選確率のまま、当月の残り日数で計算した場合</span>
+          </div>
+          <div class="section-body" id="sim-forecast"></div>
+        </section>
+
+        <section class="section" aria-labelledby="reverse-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">REVERSE</p><h2 id="reverse-title">逆算シミュレーション</h2></div>
+            <span class="section-note">全倍率の当選確率に同じ係数を掛ける場合（各倍率は上限 100%）</span>
+          </div>
+          <div class="section-body">
+            <div id="sim-reverse"></div>
+            <p class="note">当たり受け取りの見込み ＝ 当月の受け取り実績 ＋ Σ倍率（1日あたり抽選数 × 残り日数 × 当選確率）× 当たりの受け取り率。<br>当たり数の見込み ＝ 当月に抽選した当たりの実績 ＋ これからの当たりの見込み（受け取るかどうかは問わない）。<br>逆算の係数は、当たり受け取りの見込みが目標人数になるように求めています。<br>計算はこの画面の中だけで行います。抽選システム（Tiers シート）は変更しません。当選確率を実際に変えるときは、抽選DB の Tiers シートを手作業で編集します。</p>
+          </div>
+        </section>
+
+        <footer class="page-footer">集計日時 <time id="generated-at">—</time></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

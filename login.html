@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>ログイン | 国立国際美術館スタンプラリー ダッシュボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="config.js" defer></script>
+  <script src="assets/api.js" defer></script>
+</head>
+<body>
+  <main class="login-page">
+    <form class="login" id="login-form" autocomplete="on">
+      <div class="brand" aria-label="DROP NMAO">
+        <span class="brand-name">DROP<span>.</span></span>
+        <span class="brand-subtitle">NMAO</span>
+      </div>
+      <p class="eyebrow">参加状況ダッシュボード</p>
+      <h1>ログイン</h1>
+      <p class="login-lead">閲覧パスワードを入力してください。</p>
+      <label for="password">パスワード</label>
+      <input class="input" type="password" id="password" autocomplete="current-password" required>
+      <p class="login-message" id="login-message" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="login-button">ログイン</button>
+    </form>
+  </main>
+
+  <script>
+    // ログイン：API でパスワードを確かめ、成功したら保存して ?next= のページへ移る
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.Dashboard;
+      const form = document.getElementById("login-form");
+      const input = document.getElementById("password");
+      const message = document.getElementById("login-message");
+      const button = document.getElementById("login-button");
+
+      // 保存済みのパスワードがあれば、そのまま目的のページへ（無効なら各ページがここへ戻す）
+      if (D.store.get(D.PW_KEY)) { location.replace(D.nextPage()); return; }
+
+      message.textContent = D.flash.take();
+      input.focus();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pw = input.value;
+        if (!pw) return;
+        message.textContent = "";
+        button.disabled = true;
+        button.textContent = "確認中…";
+        D.callApi(pw).then((res) => {
+          if (res && res.ok) {
+            D.store.set(D.PW_KEY, pw);
+            location.replace(D.nextPage());
+            return;
+          }
+          message.textContent = (res && res.message) || "ログインできませんでした";
+          input.value = "";
+          input.focus();
+        }).catch((err) => {
+          message.textContent = "通信に失敗しました。" + ((err && err.message) || err);
+        }).finally(() => {
+          button.disabled = false;
+          button.textContent = "ログイン";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

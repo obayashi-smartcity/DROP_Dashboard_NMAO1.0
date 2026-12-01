@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>アンケート | 国立国際美術館スタンプラリー ダッシュボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="config.js" defer></script>
+  <script src="assets/api.js" defer></script>
+  <script src="assets/survey.js" defer></script>
+</head>
+<body class="is-pending">
+  <div class="dashboard-layout">
+    <aside class="sidebar" aria-label="ダッシュボードメニュー">
+      <a class="brand" href="index.html" aria-label="DROP NMAO サマリー">
+        <span class="brand-name">DROP<span>.</span></span>
+        <span class="brand-subtitle">NMAO</span>
+      </a>
+      <nav class="nav-group" aria-label="Dashboards">
+        <p class="nav-caption">Dashboards</p>
+        <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Summary</a>
+        <a class="nav-link" href="monitor.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg>抽選モニター</a>
+        <a class="nav-link" href="simulator.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>シミュレーション</a>
+        <a class="nav-link active" href="survey.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v15h12V5h-2"/><rect x="8" y="3.5" width="8" height="3"/><path d="M9 11h6m-6 4h4"/></svg>アンケート</a>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="masthead">
+        <span class="page-context">SURVEY</span>
+        <div class="masthead-right">
+          <div class="data-status" id="data-status" role="status" aria-live="polite">
+            <span class="status-label"><span class="status-dot" aria-hidden="true"></span><span id="status-text">読み込み中…</span></span>
+            <span class="source-list" id="source-list"></span>
+          </div>
+          <!-- スマートフォン幅だけに出す更新時刻（タップで全ソースを開閉） -->
+          <details class="status-mobile" id="status-mobile">
+            <summary><span class="status-dot" aria-hidden="true"></span><span id="status-mobile-text">読み込み中…</span><span class="status-caret" aria-hidden="true">▾</span></summary>
+            <div class="status-mobile-list" id="source-list-mobile"></div>
+          </details>
+          <div class="masthead-actions">
+            <button type="button" class="btn btn-icon" id="btn-reload" aria-label="再読込" title="再読込"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg><span class="btn-text">再読込</span></button>
+            <button type="button" class="btn btn-icon" id="btn-logout" aria-label="ログアウト" title="ログアウト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="m14 8 4 4-4 4"/><path d="M18 12H9"/></svg><span class="btn-text">ログアウト</span></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">SURVEY</p>
+            <h1 id="page-title">アンケート</h1>
+          </div>
+          <p class="period">抽選前アンケートの回答</p>
+        </section>
+
+        <p class="load-message is-loading" id="load-message">データを読み込んでいます…</p>
+
+        <section class="metrics cols-4" id="kpis" aria-label="回答数"></section>
+
+        <section class="section" aria-labelledby="weekly-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">WEEKLY</p><h2 id="weekly-title">週別の回答数</h2></div>
+            <div id="weekly-legend"></div>
+          </div>
+          <div class="section-body" id="weekly"></div>
+        </section>
+
+        <section class="section" aria-labelledby="questions-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">ANSWERS</p><h2 id="questions-title">設問ごとの回答</h2></div>
+            <div class="heading-side"><span class="scale-legend" role="img" aria-label="棒の色：回答数が少ないほど青、多いほど緑">少<span class="scale-legend-bar" aria-hidden="true"></span>多</span><span class="section-note">選択肢ごとの回答数（多い順）。棒の色は設問の中での多さ。自由記述は表示しません。</span></div>
+          </div>
+          <div class="controls" id="tier-controls"></div>
+          <div class="section-body"><div class="question-list" id="questions"></div></div>
+        </section>
+
+        <footer class="page-footer">集計日時 <time id="generated-at">—</time></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

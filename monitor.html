@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>抽選モニター | 国立国際美術館スタンプラリー ダッシュボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="config.js" defer></script>
+  <script src="assets/api.js" defer></script>
+  <script src="assets/monitor.js" defer></script>
+</head>
+<body class="is-pending">
+  <div class="dashboard-layout">
+    <aside class="sidebar" aria-label="ダッシュボードメニュー">
+      <a class="brand" href="index.html" aria-label="DROP NMAO サマリー">
+        <span class="brand-name">DROP<span>.</span></span>
+        <span class="brand-subtitle">NMAO</span>
+      </a>
+      <nav class="nav-group" aria-label="Dashboards">
+        <p class="nav-caption">Dashboards</p>
+        <a class="nav-link" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Summary</a>
+        <a class="nav-link active" href="monitor.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16M4 14.5h16M10 5v14"/></svg>抽選モニター</a>
+        <a class="nav-link" href="simulator.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h4m4 0h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>シミュレーション</a>
+        <a class="nav-link" href="survey.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v15h12V5h-2"/><rect x="8" y="3.5" width="8" height="3"/><path d="M9 11h6m-6 4h4"/></svg>アンケート</a>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="masthead">
+        <span class="page-context">LOTTERY MONITOR</span>
+        <div class="masthead-right">
+          <div class="data-status" id="data-status" role="status" aria-live="polite">
+            <span class="status-label"><span class="status-dot" aria-hidden="true"></span><span id="status-text">読み込み中…</span></span>
+            <span class="source-list" id="source-list"></span>
+          </div>
+          <!-- スマートフォン幅だけに出す更新時刻（タップで全ソースを開閉） -->
+          <details class="status-mobile" id="status-mobile">
+            <summary><span class="status-dot" aria-hidden="true"></span><span id="status-mobile-text">読み込み中…</span><span class="status-caret" aria-hidden="true">▾</span></summary>
+            <div class="status-mobile-list" id="source-list-mobile"></div>
+          </details>
+          <div class="masthead-actions">
+            <button type="button" class="btn btn-icon" id="btn-reload" aria-label="再読込" title="再読込"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg><span class="btn-text">再読込</span></button>
+            <button type="button" class="btn btn-icon" id="btn-logout" aria-label="ログアウト" title="ログアウト"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="m14 8 4 4-4 4"/><path d="M18 12H9"/></svg><span class="btn-text">ログアウト</span></button>
+          </div>
+        </div>
+      </header>
+
+      <main class="page">
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">LOTTERY</p>
+            <h1 id="page-title">抽選モニター</h1>
+          </div>
+          <p class="period">倍率別の抽選・当選・受け取り</p>
+        </section>
+
+        <p class="load-message is-loading" id="load-message">データを読み込んでいます…</p>
+
+
+        <section class="section" aria-labelledby="table-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">BY TIER</p><h2 id="table-title">倍率別の抽選結果</h2></div>
+            <span class="section-note" id="table-caption"></span>
+          </div>
+          <div class="controls" id="table-controls"></div>
+          <div class="section-body">
+            <div class="table-scroll"><table class="data-table" id="lottery-table"></table></div>
+            <p class="note">括弧内は受け取り済みの人数です。受け取り済みは、その期間に抽選した人のうち現時点までに受け取った人数です（受け取った日では数えません）。<br>抽選数＝当たり＋はずれ。運営メンバーは除いています。</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="month-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">MONTHLY</p><h2 id="month-title">月の当たり受け取り</h2></div>
+            <span class="section-note" id="target-note"></span>
+          </div>
+          <section class="metrics cols-4" id="win-summary" aria-label="当たりの受け取り状況"></section>
+          <div class="section-body" style="padding-top:18px">
+            <div class="month-list" id="month-list"></div>
+            <p class="note">進捗バーは、その月に受け取った当たりの人数（引換日時の月）です。「この月に抽選した当たり」と「うち未受け取り」は抽選日時の月で数えています。引換期限は 2027/2/28 です。</p>
+          </div>
+        </section>
+
+        <footer class="page-footer">集計日時 <time id="generated-at">—</time></footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
