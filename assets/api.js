@@ -231,7 +231,17 @@
     CLASSES, sumClass, classLegend, classBar, classText, segmented,
   };
 
-  // 未ログインでダッシュボードのページを開いたら、すぐログイン画面へ移る
   const isLoginPage = (location.pathname.split("/").pop() || "") === "login.html";
+
+  // 画面のバージョン（config.js の version）を表示する。値がなければ何も出さない。
+  // PC 幅はサイドバーの一番下、スマートフォン幅はロゴの行の右端、ログイン画面は画面の下部（位置は CSS で決める）。
+  (() => {
+    const version = config.version;
+    const parent = document.querySelector(isLoginPage ? ".login-page" : ".sidebar");
+    if (!version || !parent) return;
+    parent.append(h("span", { class: "app-version", title: "画面のバージョン" }, String(version)));
+  })();
+
+  // 未ログインでダッシュボードのページを開いたら、すぐログイン画面へ移る
   if (!isLoginPage && !store.get(PW_KEY)) goLogin();
 })();
