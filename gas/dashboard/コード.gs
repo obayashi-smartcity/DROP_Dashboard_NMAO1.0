@@ -156,7 +156,9 @@ function buildResponse_(useCache, diag) {
       survey: sv.byClass,
       draw: lot.funnel.draw,
       win: lot.funnel.win,
-      winRedeemed: lot.funnel.winRedeemed
+      winRedeemed: lot.funnel.winRedeemed,
+      lose: lot.funnel.lose,
+      loseRedeemed: lot.funnel.loseRedeemed
     },
     tiers: lot.tiers,
     lottery: {
@@ -370,7 +372,10 @@ function aggregateLottery_(cls, now) {
   for (let m = PERIOD_START.substring(0, 7); m <= today.substring(0, 7) && m <= PERIOD_END.substring(0, 7); m = nextMonth_(m)) {
     month_(months, m);
   }
-  const funnel = { draw: emptyClass_(), win: emptyClass_(), winRedeemed: emptyClass_() };
+  const funnel = {
+    draw: emptyClass_(), win: emptyClass_(), winRedeemed: emptyClass_(),
+    lose: emptyClass_(), loseRedeemed: emptyClass_()
+  };
   const dayTier = {}; // 抽選日 → tierId → 抽選数（pace 用）
 
   // --- Users（1人1行） ---
@@ -396,6 +401,8 @@ function aggregateLottery_(cls, now) {
     funnel.draw[c]++;
     if (isWin) funnel.win[c]++;
     if (isWin && isRedeemed) funnel.winRedeemed[c]++;
+    if (!isWin) funnel.lose[c]++;
+    if (!isWin && isRedeemed) funnel.loseRedeemed[c]++;
 
     // 倍率別の表。受け取り済みは「その期間に抽選した人のうち、現時点までに受け取った人」（コホート方式）
     const cells = [cell_(total, tier)];

@@ -110,6 +110,7 @@
 | 抽選 | Users の行数（1人1行） |
 | 当選（当たり） | Users の `結果 = 当たり` |
 | 当たり受け取り | Winners の `状態 = 引換済み` かつ当たり |
+| はずれ受け取り | Winners の `状態 = 引換済み` かつ はずれ。移行率は はずれ（Users の `結果 = はずれ`）に対する割合 |
 
 - 表示：段ごとの人数と前段からの移行率。スタンプ獲得以降はユーザー区分（新規／既存／未同期）の内訳を色分けで表示。
 - アクセス・アカウント作成・スタンプ獲得は CSV の更新時点まで、アンケート以降はほぼリアルタイム（画面に注記）。
@@ -178,7 +179,7 @@
 | ファイル | ページ | 主な内容 |
 |---|---|---|
 | `login.html` | ログイン | パスワード入力のみ。成功したら元のページ（なければ Summary）へ移動 |
-| `index.html` | Summary | KPI（アクセス／アカウント作成／スタンプ獲得／アンケート／抽選／当たり受け取り）、累計ファネル |
+| `index.html` | Summary | KPI（アクセス／アカウント作成／スタンプ獲得／アンケート／抽選／当たり受け取り／はずれ受け取り）、累計ファネル |
 | `monitor.html` | 抽選モニター | 倍率×結果の表（累計・週別・日別の切替）、月の当たり受け取りと24名の比較、未受け取り |
 | `simulator.html` | シミュレーション | 5.6 の試算 |
 | `survey.html` | アンケート | 5.7 の集計 |
@@ -213,7 +214,9 @@ gas/dashboard/
     "survey": { "new": 0, "existing": 0, "unsynced": 0 },
     "draw": { "new": 0, "existing": 0, "unsynced": 0 },
     "win": { "new": 0, "existing": 0, "unsynced": 0 },
-    "winRedeemed": { "new": 0, "existing": 0, "unsynced": 0 }
+    "winRedeemed": { "new": 0, "existing": 0, "unsynced": 0 },
+    "lose": { "new": 0, "existing": 0, "unsynced": 0 },
+    "loseRedeemed": { "new": 0, "existing": 0, "unsynced": 0 }
   },
   "tiers": [{ "tierId": "B1", "name": "当選確率１倍ボタン", "rate": 25, "minPoint": 5, "maxPoint": 9 }],
   "lottery": {
