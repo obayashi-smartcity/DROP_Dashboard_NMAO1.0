@@ -5,5 +5,5 @@
 window.DASHBOARD_CONFIG = {
   apiUrl: "https://script.google.com/macros/s/AKfycbznXdQ-Ph16MDi3ASk248PGR-c7ffkGdQp2vr5SP6rrRKqTFYC9sf0fq01RXFj1x9cc/exec",
   monthlyTarget: 24,
-  version: "v1.0.0"
+  version: "v1.0.1"
 };
